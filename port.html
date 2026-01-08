@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polireddy Polireddy Aditya — Portfolio</title>
+  <meta name="description" content="Portfolio of Polireddy Polireddy Aditya: projects, skills, and contact." />
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Polireddy Polireddy Aditya — Portfolio">
+  <meta property="og:description" content="Frontend-focused developer crafting responsive, accessible interfaces.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #111418;
+      --text: #e6e9ef;
+      --muted: #a0a8b8;
+      --accent: #7c5cff;
+      --ring: rgba(124, 92, 255, .35);
+      --card: #141820;
+      --border: #232733;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #6d28d9;
+        --ring: rgba(109, 40, 217, .2);
+        --card: #ffffff;
+        --border: #e5e7eb;
+        --shadow: 0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; } /* use prefers-reduced-motion below */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text); background: radial-gradient(1200px 700px at 70% -10%, rgba(124,92,255,.15), transparent 35%), var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: saturate(1.2) blur(8px);
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-weight: 800; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--accent); }
+    .nav a { opacity: .9; }
+    .nav ul { display: flex; gap: 20px; list-style: none; padding: 0; margin: 0; }
+    .nav .btn, .nav button {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; transition: transform .08s ease, border-color .2s;
+      box-shadow: 0 1px 0 rgba(255,255,255,.03) inset;
+    }
+    .nav .btn:hover, .nav button:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .nav .btn:active, .nav button:active { transform: translateY(1px); }
+    .menu { display: none; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; min-height: calc(100dvh - 64px); }
+    .hero h1 { font-size: clamp(32px, 7vw, 56px); line-height: 1.05; margin: 0 0 16px; }
+    .hero p { font-size: clamp(16px, 2.5vw, 18px); color: var(--muted); margin: 0 0 24px; }
+    .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 70%, black)); border: none; color: white; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .card { grid-column: span 4; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); transition: transform .15s ease, border-color .2s; position: relative; overflow: hidden; }
+    .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+    .badge { font-size: 12px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 20px; color: var(--muted); }
+    .card h3 { margin: 12px 0 8px; }
+    .card p { color: var(--muted); margin: 0 0 12px; }
+    .card .links { display: flex; gap: 12px; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { border: 1px solid var(--border); background: var(--surface); padding: 8px 12px; border-radius: 999px; color: var(--muted); }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
+
+    /* Footer */
+    footer { padding: 32px 0 60px; color: var(--muted); }
+
+    /* Utilities */
+    .row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .spacer { height: 20px; }
+    .muted { color: var(--muted); }
+    .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+    /* Active link underline */
+    .active-link { position: relative; }
+    .active-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 20px; }
+      .card { grid-column: span 6; }
+      nav.primary { display: none; }
+      .menu { display: inline-flex; gap: 10px; align-items: center; }
+    }
+    @media (max-width: 640px) {
+      .card { grid-column: span 12; }
+    }
+
+    /* Skip link */
+    .skip-link { position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { left: 12px; top: 12px; width: auto; height: auto; background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Focus ring */
+    :is(a,button,input,textarea,select):focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+    /* Mobile drawer */
+    .drawer { position: fixed; inset: 0 0 auto auto; width: 100%; height: 0; overflow: hidden; background: color-mix(in srgb, var(--surface) 95%, transparent); border-bottom: 1px solid var(--border); transition: height .2s ease; }
+    .drawer.open { height: 220px; }
+    .drawer ul { list-style: none; padding: 12px 20px 20px; margin: 0; display: grid; gap: 12px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Polireddy Polireddy Aditya",
+    "url": "https://example.com/",
+    "jobTitle": "Frontend Developer",
+    "sameAs": [
+      "https://github.com/yourhandle",
+      "https://www.linkedin.com/in/yourhandle"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header>
+    <div class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Home">
+        <span>◆</span> Polireddy Aditya
+      </a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="btn">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="menu">
+        <button id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">☰</button>
+        <a class="btn" href="#contact">Contact</a>
+        <button id="themeToggle" aria-label="Toggle dark/light mode">🌓</button>
+      </div>
+    </div>
+    <div id="mobileNav" class="drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="home" class="hero container" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Hi, I'm <span style="color:var(--accent)">Polireddy Aditya</span>.<br/> I am frontend developer.</h1>
+        <p>Frontend-focused developer crafting responsive, accessible interfaces with modern stacks. I love turning ideas into delightful products.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects" aria-label="See my projects">See Projects</a>
+          <a class="btn" href="C:\Users\ADITYA\Downloads\05K0@aditya.pdf" download aria-label="Download my resume">Download Resume</a>
+        </div>
+        <div class="spacer"></div>
+        <div class="row muted" aria-label="Quick stats">
+          <span class="badge">Good problem-solving</span>
+          <span class="badge">Open to work</span>
+          <span class="badge">Remote & Onsite</span>
+        </div>
+      </div>
+      <figure class="panel" role="img" aria-label="Decorative profile card">
+        <div style="display:grid;place-items:center;aspect-ratio:1/1;border-radius:12px;border:1px dashed var(--border); overflow:hidden">
+          <img src="C:\Users\ADITYA\OneDrive\Pictures\WhatsApp Image 2025-12-09 at 19.39.48_0c71d73a.jpg" alt="Polireddy Aditya profile" style="width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.replaceWith(document.createElement('div'))">
+        </div>
+  
+      </figure>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container" aria-labelledby="projects-title">
+      <h2 id="projects-title">Featured Projects</h2>
+      <p class="muted">A few things I've built recently.</p>
+      <div class="spacer"></div>
+      <div class="card-grid">
+        <article class="card" aria-labelledby="p1-title">
+          <span class="badge">React • Node</span>
+          <h3 id="p1-title">Library management</h3>
+          <p>Developed a library management System(LMS) that allow users to manage books records and track users and due dates</p>
+          <ul class="muted" style="padding-left:18px; margin: 0 0 12px">
+            <li>Store book details digitally</li>
+            <li>Track due dates and calculate fines</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="#" aria-label="View live demo of TaskFlow">Live</a>
+            <a class="btn" href="#" aria-label="View source code of TaskFlow on GitHub">Code</a>
+          </div>
+        </article>
+        <article class="card" aria-labelledby="p2-title">
+          <span class="badge">Next.js • Tailwind</span>
+          <h3 id="p2-title">SiteSmith</h3>
+          <p>Marketing site generator with MDX content, image optimization, and SEO‑friendly routes.</p>
+          <div class="links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+        <article class="card" aria-labelledby="p3-title">
+          <span class="badge">Python • Flask</span>
+          <h3 id="p3-title">Notes API</h3>
+          <p>REST API for notes with CRUD, pagination, and token‑based authentication.</p>
+          <div class="links">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <p class="muted">Technologies I work with regularly.</p>
+      <div class="spacer"></div>
+      <div class="skills panel" role="list">
+        <span class="chip" role="listitem">HTML5</span>
+        <span class="chip" role="listitem">CSS3</span>
+        <span class="chip" role="listitem">JavaScript (ES6+)</span>
+        <span class="chip" role="listitem">React</span>
+        <span class="chip" role="listitem">Node.js</span>
+        <span class="chip" role="listitem">Express</span>
+        <span class="chip" role="listitem">MongoDB</span>
+        <span class="chip" role="listitem">SQL</span>
+        <span class="chip" role="listitem">Git & GitHub</span>
+        <span class="chip" role="listitem">REST APIs</span>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="panel">
+        <p>
+          I'm a developer who enjoys building fast, accessible web apps. My recent work focuses on React, TypeScript, and Node.
+          I care about clean UX, performance, and maintainable code.
+        </p>
+        <p>
+          Outside of coding, I like reading, mentoring juniors, and contributing to open‑source.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="panel">
+        <form class="row" onsubmit="return handleSubmit(event)" aria-label="Contact form">
+          <label style="flex:1; min-width:260px">
+            <span class="muted">Your name</span>
+            <input required name="name" placeholder="Ada Lovelace" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text)" />
+          </label>
+          <label style="flex:1; min-width:260px">
+            <span class="muted">Email</span>
+            <input required type="email" name="email" placeholder="you@example.com" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text)" />
+          </label>
+          <label style="width:100%">
+            <span class="muted">Message</span>
+            <textarea required name="message" rows="5" placeholder="Say hi…" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text)"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send</button>
+          <span id="formStatus" class="muted" role="status" aria-live="polite"></span>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container row" style="justify-content: space-between;">
+      <small>© <span id="year"></span> Polireddy Polireddy Aditya. All rights reserved.</small>
+      <div class="row" role="group" aria-label="Social links">
+        <a href="https://github.com/adityapolireddy-3026"aria-label="GitHub" title="GitHub">GitHub</a>
+        <span class="muted">·</span>
+        <a href="https://www.linkedin.com/feed/" aria-label="LinkedIn" title="LinkedIn">LinkedIn</a>
+        <span class="muted">·</span>
+        <a href="https://x.com/AdityaPoli5497" aria-label="Twitter" title="Twitter">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (respects system by default)
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const THEME_KEY = 'theme-preference';
+
+    function getPreferredTheme() {
+      const stored = localStorage.getItem(THEME_KEY);
+      if (stored) return stored;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function applyTheme(t) {
+      root.dataset.theme = t;
+      if (t === 'light') {
+        root.style.setProperty('--bg', '#f8fafc');
+        root.style.setProperty('--surface', '#ffffff');
+        root.style.setProperty('--text', '#0f172a');
+        root.style.setProperty('--muted', '#475569');
+        root.style.setProperty('--accent', '#6d28d9');
+        root.style.setProperty('--ring', 'rgba(109, 40, 217, .2)');
+        root.style.setProperty('--card', '#ffffff');
+        root.style.setProperty('--border', '#e5e7eb');
+        root.style.setProperty('--shadow', '0 10px 30px rgba(2,6,23,.08)');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f8fafc');
+      } else {
+        root.style.setProperty('--bg', '#0b0d10');
+        root.style.setProperty('--surface', '#111418');
+        root.style.setProperty('--text', '#e6e9ef');
+        root.style.setProperty('--muted', '#a0a8b8');
+        root.style.setProperty('--accent', '#7c5cff');
+        root.style.setProperty('--ring', 'rgba(124, 92, 255, .35)');
+        root.style.setProperty('--card', '#141820');
+        root.style.setProperty('--border', '#232733');
+        root.style.setProperty('--shadow', '0 10px 30px rgba(0,0,0,.35)');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0b0d10');
+      }
+    }
+    applyTheme(getPreferredTheme());
+    toggle?.addEventListener('click', () => {
+      const next = getPreferredTheme() === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+
+    // Simple contact form handler (mailto fallback)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get('name');
+      const email = data.get('email');
+      const message = data.get('message');
+
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n— ${name}\n${email}`);
+      const mailto = `mailto:you@example.com?subject=${subject}&body=${body}`;
+      document.getElementById('formStatus').textContent = 'Opening your email client…';
+      window.location.href = mailto;
+      return false;
+    }
+
+    // Mobile drawer toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle?.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+    // Active link highlight via IntersectionObserver
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const links = [...document.querySelectorAll('nav.primary a')];
+    const byId = id => links.find(a => a.getAttribute('href') === `#${id}`);
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const link = byId(entry.target.id);
+          if (!link) return;
+          if (entry.isIntersecting) link.classList.add('active-link');
+          else link.classList.remove('active-link');
+        });
+      }, { rootMargin: '-50% 0px -40% 0px', threshold: 0.01 });
+      sections.forEach(sec => obs.observe(sec));
+    }
+  </script>
+</body>
+</html>
